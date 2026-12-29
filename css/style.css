@@ -12,6 +12,7 @@ body {
   padding: 24px 12px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
   color: #2c2610;
+  transition: color 0.25s ease;
 }
 
 /* 배경을 화면 전체에 고정하고 내용물 뒤로 보냅니다 */
@@ -23,6 +24,7 @@ body {
   height: 100vh;
   z-index: -1;
   background-color: #fffbe6; /* 효과를 불러오지 못할 때 대신 보이는 기본 색 */
+  transition: background-color 0.3s ease;
 }
 
 /* 중앙에 배치되는 반투명 GridStack 틀 */
@@ -40,6 +42,7 @@ body {
   box-shadow: 0 12px 36px rgba(140, 110, 20, 0.10);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* 모바일에서도 16칸 정사각형 비율과 글자가 깨지지 않도록 최소 너비 보장 */
@@ -73,7 +76,7 @@ body {
   text-align: center;
   user-select: none;
   cursor: grab;
-  transition: background-color 0.18s ease, box-shadow 0.18s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.25s ease;
 }
 
 .grid-stack-item-content:hover {
@@ -90,4 +93,107 @@ body {
   background: rgba(255, 212, 70, 0.28);
   border: 1.5px dashed rgba(175, 130, 15, 0.55);
   border-radius: 12px;
+}
+
+/* 아이콘 전용 1x1 위젯 내부 스타일 */
+.widget-action {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  text-decoration: none;
+  cursor: inherit;
+  outline: none;
+}
+
+.widget-action:focus-visible {
+  box-shadow: 0 0 0 2px rgba(160, 130, 30, 0.45);
+  border-radius: 8px;
+}
+
+.widget-icon {
+  width: 56%;
+  height: 56%;
+  max-width: 28px;
+  max-height: 28px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.18s ease, filter 0.2s ease;
+}
+
+.widget-action:hover .widget-icon {
+  transform: scale(1.08);
+}
+
+/* 위젯 크기에 맞춰 글자가 채워지는 텍스트 위젯 */
+.widget-fit-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.widget-fit-text {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* 다크 테마 스타일 */
+[data-theme="dark"] body {
+  color: #f5f3ea;
+}
+
+[data-theme="dark"] #vanta-bg {
+  background-color: #0b0e1a;
+}
+
+[data-theme="dark"] .grid-board {
+  background: rgba(18, 22, 41, 0.52);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .grid-stack {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  box-shadow: inset -1px -1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .grid-stack-item-content {
+  background: rgba(30, 35, 62, 0.68);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  color: #f5f3ea;
+}
+
+[data-theme="dark"] .grid-stack-item-content:hover {
+  background: rgba(44, 51, 88, 0.84);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38);
+}
+
+[data-theme="dark"] .ui-draggable-dragging > .grid-stack-item-content {
+  background: rgba(48, 56, 96, 0.90);
+}
+
+[data-theme="dark"] .grid-stack-placeholder > .placeholder-content {
+  background: rgba(140, 155, 240, 0.24);
+  border-color: rgba(185, 195, 255, 0.55);
+}
+
+[data-theme="dark"] .widget-action:focus-visible {
+  box-shadow: 0 0 0 2px rgba(185, 195, 255, 0.55);
+}
+
+[data-theme="dark"] .theme-icon {
+  filter: brightness(0) invert(1);
 }
