@@ -1,5 +1,5 @@
-// 추후 GitHub 레포지토리 생성 후 주소를 채울 자리 (현재는 비워둠)
-const GITHUB_URL = '';
+// GitHub 저장소 링크
+const GITHUB_URL = 'https://github.com/Dris4/Dris4.github.io';
 
 const TECH_STACK_ICONS = {
   java: { src: './img/Java.svg', alt: 'Java' },
