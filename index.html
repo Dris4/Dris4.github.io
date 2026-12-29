@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanta.js Fog 배경</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* 배경을 화면 전체에 고정하고 내용물 뒤로 보냅니다 */
+    #vanta-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      background-color: #1d004d; /* 효과를 불러오지 못할 때 대신 보이는 기본 색 */
+    }
+
+    /* 배경 위에 올라갈 실제 내용 */
+    .content {
+      position: relative;
+      z-index: 1;
+      color: #ffffff;
+      padding: 40px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- 안개 배경이 들어갈 빈 영역 -->
+  <div id="vanta-bg"></div>
+
+  <!-- 실제 웹페이지 내용 -->
+  <div class="content">
+    <h1>안녕하세요</h1>
+    <p>배경에 Vanta.js 안개 효과가 적용되었습니다.</p>
+  </div>
+
+  <!-- 1. Three.js를 반드시 먼저 불러와야 합니다 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <!-- 2. 그다음 Vanta.js Fog 효과 파일을 불러옵니다 -->
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js"></script>
+
+  <script>
+    // 3. 안개 효과 실행
+    VANTA.FOG({
+      el: "#vanta-bg",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      highlightColor: 0xff3f81,
+      midtoneColor: 0x1d004d,
+      lowlightColor: 0x2b1a5e,
+      baseColor: 0x000000,
+      blurFactor: 0.6,
+      speed: 1.0,
+      zoom: 1.0
+    });
+  </script>
+</body>
+</html>
