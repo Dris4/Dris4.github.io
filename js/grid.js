@@ -1,6 +1,13 @@
 // 추후 GitHub 레포지토리 생성 후 주소를 채울 자리 (현재는 비워둠)
 const GITHUB_URL = '';
 
+const TECH_STACK_ICONS = {
+  java: { src: './img/Java.svg', alt: 'Java' },
+  javascript: { src: './img/JavaScript.png', alt: 'JavaScript' },
+  spring: { src: './img/Spring.svg', alt: 'Spring' },
+  react: { src: './img/react.svg', alt: 'React' }
+};
+
 function getCurrentTheme() {
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
@@ -9,6 +16,11 @@ function updateWidgetThemeIcons(theme) {
   const githubIcon = document.querySelector('#github-widget .github-icon');
   if (githubIcon) {
     githubIcon.src = theme === 'dark' ? './img/github-white.svg' : './img/github.svg';
+  }
+
+  const profileIcon = document.querySelector('.profile-icon');
+  if (profileIcon) {
+    profileIcon.src = theme === 'dark' ? './img/for_Dris-white.svg' : './img/for_Dris.svg';
   }
 
   const themeToggle = document.getElementById('theme-toggle');
@@ -136,6 +148,39 @@ GridStack.renderCB = (el, w) => {
     return;
   }
 
+  if (w.id === 'profile') {
+    const wrap = document.createElement('div');
+    wrap.className = 'widget-profile';
+    wrap.title = 'Dris';
+
+    const img = document.createElement('img');
+    img.src = getCurrentTheme() === 'dark' ? './img/for_Dris-white.svg' : './img/for_Dris.svg';
+    img.alt = 'Dris 프로필';
+    img.className = 'widget-profile-icon profile-icon';
+    img.draggable = false;
+
+    wrap.appendChild(img);
+    el.appendChild(wrap);
+    return;
+  }
+
+  const techIcon = TECH_STACK_ICONS[w.id];
+  if (techIcon) {
+    const wrap = document.createElement('div');
+    wrap.className = 'widget-tech';
+    wrap.title = techIcon.alt;
+
+    const img = document.createElement('img');
+    img.src = techIcon.src;
+    img.alt = techIcon.alt;
+    img.className = 'widget-tech-icon';
+    img.draggable = false;
+
+    wrap.appendChild(img);
+    el.appendChild(wrap);
+    return;
+  }
+
   if (w.content) {
     el.textContent = w.content;
   }
@@ -151,12 +196,17 @@ const grid = GridStack.init({
   animate: true
 });
 
-// 초기 위젯 목록 (2x1 welcome, 1x1 Dris, 1x1 GitHub, 1x1 테마 전환)
+// 초기 위젯 목록
 const initialWidgets = [
   { id: 'welcome', x: 4, y: 0, w: 8, h: 2, content: 'Welcome' },
   { id: 'dris', x: 4, y: 4, w: 1, h: 1, content: 'Dris' },
   { id: 'github', x: 14, y: 0, w: 1, h: 1, noResize: true },
-  { id: 'theme-toggle', x: 15, y: 0, w: 1, h: 1, noResize: true }
+  { id: 'theme-toggle', x: 15, y: 0, w: 1, h: 1, noResize: true },
+  { id: 'java', x: 6, y: 3, w: 1, h: 1, noResize: true },
+  { id: 'javascript', x: 7, y: 3, w: 1, h: 1, noResize: true },
+  { id: 'spring', x: 8, y: 3, w: 1, h: 1, noResize: true },
+  { id: 'react', x: 9, y: 3, w: 1, h: 1, noResize: true },
+  { id: 'profile', x: 0, y: 0, w: 3, h: 3 }
 ];
 
 grid.load(initialWidgets);

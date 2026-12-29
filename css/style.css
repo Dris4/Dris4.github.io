@@ -12,6 +12,7 @@ body {
   padding: 24px 12px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
   color: #2c2610;
+  overflow-x: clip;
   transition: color 0.25s ease;
 }
 
@@ -35,14 +36,36 @@ body {
   margin: 0 auto;
   padding: 14px;
   border-radius: 22px;
+  overflow: visible;
+}
+
+/* backdrop-filter를 가상 요소로 분리해 드래그 중 position: fixed가 틀 안에 갇히지 않게 합니다 */
+.grid-board::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
   background: rgba(255, 253, 240, 0.42);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.75);
   box-shadow: 0 12px 36px rgba(140, 110, 20, 0.10);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  pointer-events: none;
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.grid-scroll {
+  overflow: visible;
+  border-radius: 14px;
+}
+
+@media (max-width: 850px) {
+  .grid-scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 /* 모바일에서도 16칸 정사각형 비율과 글자가 깨지지 않도록 최소 너비 보장 */
@@ -129,6 +152,45 @@ body {
   transform: scale(1.08);
 }
 
+/* 1x1 기술 스택 이미지 위젯 스타일 */
+.widget-tech {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.widget-tech-icon {
+  width: 74%;
+  height: 74%;
+  max-width: 40px;
+  max-height: 40px;
+  object-fit: contain;
+  border-radius: 6px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* 프로필 사진 위젯 스타일 */
+.widget-profile {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.widget-profile-icon {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 /* 위젯 크기에 맞춰 글자가 채워지는 텍스트 위젯 */
 .widget-fit-wrap {
   width: 100%;
@@ -156,7 +218,7 @@ body {
   background-color: #0b0e1a;
 }
 
-[data-theme="dark"] .grid-board {
+[data-theme="dark"] .grid-board::before {
   background: rgba(18, 22, 41, 0.52);
   border-color: rgba(255, 255, 255, 0.14);
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
